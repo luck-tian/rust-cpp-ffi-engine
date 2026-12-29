@@ -11,12 +11,21 @@ env:
 
 jobs:
   test-matrix:
-    name: Build & FFI Safety Suite (${{ matrix.os }})
+    name: Build & FFI Safety Suite (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        include:
+          - label: Ubuntu Linux (GCC)
+            os: ubuntu-latest
+            cxx: g++
+          - label: Ubuntu Linux (Clang)
+            os: ubuntu-latest
+            cxx: clang++
+          - label: Windows Server (MSVC)
+            os: windows-latest
+            cxx: ""
 
     steps:
       - name: Checkout repository
@@ -31,13 +40,21 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Lint with Clippy (deny warnings)
+        env:
+          CXX: ${{ matrix.cxx }}
         run: cargo clippy --all-targets --all-features -- -D warnings
 
       - name: Run FFI memory-safety & concurrency tests (default Tokio feature)
+        env:
+          CXX: ${{ matrix.cxx }}
         run: cargo test --verbose
 
       - name: Run zero-dependency core FFI tests (--no-default-features)
+        env:
+          CXX: ${{ matrix.cxx }}
         run: cargo test --no-default-features --verbose
 
       - name: Execute multi-threaded throughput benchmark
+        env:
+          CXX: ${{ matrix.cxx }}
         run: cargo run --release --example bench_throughput
