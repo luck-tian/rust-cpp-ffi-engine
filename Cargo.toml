@@ -1,11 +1,11 @@
 [package]
 name = "rust-cpp-ffi-engine"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2021"
 authors = ["Hongliang Tian <hongliang@htianlabs.com>"]
 license = "MIT"
 description = "Exception-safe Rust <-> Modern C++17 FFI sharded KV engine with opaque RAII handles, zero-copy buffer guards, and async Tokio integration."
-repository = "https://github.com/luck-tian/rust-cpp-ffi-engine"
+repository = "https://github.com/htianlabs/rust-cpp-ffi-engine"
 keywords = ["ffi", "cpp", "systems", "raii", "concurrency"]
 categories = ["api-bindings", "concurrency", "data-structures"]
 
