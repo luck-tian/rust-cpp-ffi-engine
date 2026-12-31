@@ -1,6 +1,7 @@
 # `rust-cpp-ffi-engine`
 
-[![CI](https://github.com/luck-tian/rust-cpp-ffi-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/luck-tian/rust-cpp-ffi-engine/actions/workflows/ci.yml)
+[![CI](https://github.com/htianlabs/rust-cpp-ffi-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/htianlabs/rust-cpp-ffi-engine/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/htianlabs/rust-cpp-ffi-engine?color=brightgreen)](https://github.com/htianlabs/rust-cpp-ffi-engine/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
 Production-pattern reference architecture bridging **safe, idiomatic Rust (RAII + `Tokio`)** with a **sharded Modern C++17 key-value & sequence engine** over an exception-isolated pure C ABI, compiled automatically via `Cargo build.rs`.
